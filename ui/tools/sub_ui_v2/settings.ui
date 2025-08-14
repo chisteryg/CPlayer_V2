@@ -1,0 +1,2191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>settings</class>
+ <widget class="QWidget" name="settings">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>350</width>
+    <height>500</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>350</width>
+    <height>500</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>350</width>
+    <height>500</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true"/>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QWidget" name="settings_widget" native="true">
+     <property name="styleSheet">
+      <string notr="true">*{
+	border: none;
+	font-family: ZCOOL KuaiLe;
+	color: #1E88E5;
+}
+#settings_widget{
+	background: #D8E0E6;
+	border-radius: 10px;
+}
+#move_widget{
+	/*拖拽区域*/
+	border-top-left-radius: 10px;
+	border-top-right-radius: 10px;
+	border: none;
+	background-color: #6A97C4;
+}
+#title_lab{
+	color: white;
+	font-size: 20px;
+	font-weight: 700;
+	padding-left: 5px;
+}
+#close_btn{
+	border-image: url(:/title/ui/tools/resource/icon/title/close.png);
+}
+#close_btn:hover{
+	margin: 1px;
+}
+#setting_scrollArea{
+	padding: 5px;
+}
+#setting_scrollArea, #scrollAreaWidgetContents{
+	/*border: 2px solid white;*/
+	border: none;
+	background: transparent;
+}
+#setting_scrollArea {
+	border-bottom: 2px solid white;
+}
+
+
+/*登录标签*/
+QScrollArea QLabel{
+	font-size: 15px;
+	font-weight: 600;
+	padding-left: 5px;
+	padding-right: 5px;
+}
+QLineEdit, QPlainTextEdit{
+	/*输入框*/
+	background-color: white;
+	font-size: 17px;
+	padding-left: 5px;
+	border-radius: 7px;
+	color: #C94DAA;
+}
+QLineEdit:focus, QPlainTextEdit:focus{
+	/*输入框聚焦*/
+	background-color: #C2C6CC;
+}
+QRadioButton{
+	font-size: 14px;
+	font-weight: 700;
+}
+
+QRadioButton::indicator {
+	/*音质选择单向按钮*/
+	width: 13px;
+	height: 13px;
+	border: 1px solid white;
+	border-radius: 5px;
+}
+QRadioButton::indicator:hover {
+	/*音质选择单向按钮 悬停*/
+	background-color: rgba(59, 143, 212, 0.3);
+}
+QRadioButton::indicator:checked {
+	/*音质选择单向按钮 选中*/
+	background-color: rgba(59, 143, 212, 0.5);
+	border-image: url(:/settings/ui/tools/resource/icon/settings/check.png);
+}
+
+
+
+
+
+#cookies_plainTextEdit{
+	margin: 6px;
+	padding: 4px;
+}
+
+
+[save]{
+	/*保存、取消按钮*/
+	font-size: 14px;
+	border-radius: 5px;
+	background-color: rgba(86, 151, 184, 0.3);
+}
+[save]:hover{
+	/*保存、取消按钮，悬停*/
+	color: white;
+	background-color: rgba(86, 151, 184, 0.5);
+}
+[save]:pressed{
+	/*保存、取消按钮，按压*/
+	font-size: 14px;
+	border-radius: 5px;
+	background-color: rgba(86, 151, 184, 0.7);
+}
+
+
+
+
+QScrollArea QPushButton:hover{
+	margin: 1px;
+}
+/*文件夹选择*/
+#cache_path_btn, #save_path_btn{
+	border-image: url(:/settings/ui/tools/resource/icon/settings/music_folder.png);
+}
+/*选择按钮*/
+#auto_play_btn, #clear_cache_btn, #db_animate_btn{
+	border-radius: 8px;
+	background-color: rgba(59, 143, 212, 0.5);
+}
+#auto_play_btn:checked, #clear_cache_btn:checked, #db_animate_btn:checked{
+	border-image: url(:/settings/ui/tools/resource/icon/settings/check.png);
+}
+
+/*链接按钮*/
+#packmanager_link_btn, #logo_link_btn, #icon_link_btn, #icon_link_btn_2, #font_link_btn, #model_link_btn, #model_link_btn_2, #model_link_btn_3, #model_link_btn_4, #model_link_btn_5, #model_link_btn_6, #project_link_btn, #project_link_btn_2, #project_link_btn_3{
+	border-image: url(:/settings/ui/tools/resource/icon/settings/link.png);
+}
+#github_link_btn {
+	border-image: url(:/settings/ui/tools/resource/icon/settings/github.png);
+}
+
+
+/*垂直滚动条样式*/
+QScrollBar::add-line, QScrollBar::sub-line {
+    width: 0;  /* 隐藏水平滚动条的箭头 */
+    height: 0; /* 隐藏垂直滚动条的箭头 */
+}
+QScrollBar::add-page, QScrollBar::sub-page {
+    background: transparent;
+    /*background: rgba(255, 255, 255, 0.5);*/
+	border: 0px;
+	border-radius: 2px;
+	padding-top: 2px;
+	padding-bottom: 2px;
+}
+QScrollBar{
+	width: 10px;
+	border: 0px;
+   	border-radius: 5px;
+	padding: 2px;
+}
+QScrollBar::handle{
+	width: 4px;
+	border-radius: 2px;
+	background-color: #83A7CC;
+	background-color: rgba(131, 167, 204, 0.5);
+}
+QScrollBar::handle:hover{
+	background-color: rgba(131, 167, 204, 0.8);
+}
+QScrollBar:vertical {
+    border: none;          /* 去除滚动条整体边框 */
+    background: transparent;  /* 背景透明（可选） */
+}
+QScrollArea{
+	padding-top: 5px;
+	padding-bottom: 5px;
+}
+/*垂直滚动条样式*/</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_2">
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="MoveWidget" name="move_widget" native="true">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>45</height>
+         </size>
+        </property>
+        <layout class="QHBoxLayout" name="horizontalLayout">
+         <property name="leftMargin">
+          <number>7</number>
+         </property>
+         <property name="topMargin">
+          <number>7</number>
+         </property>
+         <property name="rightMargin">
+          <number>15</number>
+         </property>
+         <property name="bottomMargin">
+          <number>7</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="title_lab">
+           <property name="minimumSize">
+            <size>
+             <width>50</width>
+             <height>35</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>设置</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>261</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="close_btn">
+           <property name="minimumSize">
+            <size>
+             <width>19</width>
+             <height>19</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>19</width>
+             <height>19</height>
+            </size>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QScrollArea" name="setting_scrollArea">
+        <property name="widgetResizable">
+         <bool>true</bool>
+        </property>
+        <widget class="QWidget" name="scrollAreaWidgetContents">
+         <property name="geometry">
+          <rect>
+           <x>0</x>
+           <y>0</y>
+           <width>330</width>
+           <height>1207</height>
+          </rect>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_3">
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_3">
+            <property name="rightMargin">
+             <number>5</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="cache_path_lab">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>缓存目录：</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="cache_path_btn">
+              <property name="minimumSize">
+               <size>
+                <width>23</width>
+                <height>23</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>23</width>
+                <height>23</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="music_folder" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_18">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_4">
+            <property name="rightMargin">
+             <number>5</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="save_path_lab">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>保存目录：</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="save_path_btn">
+              <property name="minimumSize">
+               <size>
+                <width>23</width>
+                <height>23</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>23</width>
+                <height>23</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="music_folder" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_19">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_19">
+            <property name="rightMargin">
+             <number>5</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="auto_play_lab">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>自动连播</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="auto_play_btn">
+              <property name="minimumSize">
+               <size>
+                <width>25</width>
+                <height>25</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>25</width>
+                <height>25</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+              <property name="select" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_20">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_21">
+            <property name="rightMargin">
+             <number>5</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="clear_cache_lab">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>退出清除缓存</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="clear_cache_btn">
+              <property name="minimumSize">
+               <size>
+                <width>25</width>
+                <height>25</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>25</width>
+                <height>25</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+              <property name="select" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_22">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_22">
+            <property name="rightMargin">
+             <number>5</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="db_animate_lab">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>开启律动</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="db_animate_btn">
+              <property name="minimumSize">
+               <size>
+                <width>25</width>
+                <height>25</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>25</width>
+                <height>25</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+              <property name="select" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_23">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_24">
+            <item>
+             <widget class="QLabel" name="play_quality_lab">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>播放音质</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QRadioButton" name="play_standard_quality_radioButton">
+              <property name="text">
+               <string>标准</string>
+              </property>
+              <property name="quality" stdset="0">
+               <string>standard</string>
+              </property>
+              <property name="type" stdset="0">
+               <string>acc</string>
+              </property>
+              <attribute name="buttonGroup">
+               <string notr="true">play_buttonGroup</string>
+              </attribute>
+             </widget>
+            </item>
+            <item>
+             <widget class="QRadioButton" name="play_exhigh_quality_radioButton">
+              <property name="text">
+               <string>极高</string>
+              </property>
+              <property name="quality" stdset="0">
+               <string>exhigh</string>
+              </property>
+              <property name="type" stdset="0">
+               <string>acc</string>
+              </property>
+              <attribute name="buttonGroup">
+               <string notr="true">play_buttonGroup</string>
+              </attribute>
+             </widget>
+            </item>
+            <item>
+             <widget class="QRadioButton" name="play_lossless_quality_radioButton">
+              <property name="text">
+               <string>无损</string>
+              </property>
+              <property name="quality" stdset="0">
+               <string>lossless</string>
+              </property>
+              <property name="type" stdset="0">
+               <string>flac</string>
+              </property>
+              <attribute name="buttonGroup">
+               <string notr="true">play_buttonGroup</string>
+              </attribute>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_25">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>30</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_23">
+            <item>
+             <widget class="QLabel" name="download_quality_lab">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>下载音质</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QRadioButton" name="download_standard_quality_radioButton">
+              <property name="text">
+               <string>标准</string>
+              </property>
+              <property name="quality" stdset="0">
+               <string>standard</string>
+              </property>
+              <property name="type" stdset="0">
+               <string>acc</string>
+              </property>
+              <attribute name="buttonGroup">
+               <string notr="true">download_buttonGroup</string>
+              </attribute>
+             </widget>
+            </item>
+            <item>
+             <widget class="QRadioButton" name="download_exhigh_quality_radioButton">
+              <property name="text">
+               <string>极高</string>
+              </property>
+              <property name="quality" stdset="0">
+               <string>exhigh</string>
+              </property>
+              <property name="type" stdset="0">
+               <string>acc</string>
+              </property>
+              <attribute name="buttonGroup">
+               <string notr="true">download_buttonGroup</string>
+              </attribute>
+             </widget>
+            </item>
+            <item>
+             <widget class="QRadioButton" name="download_lossless_quality_radioButton">
+              <property name="text">
+               <string>无损</string>
+              </property>
+              <property name="quality" stdset="0">
+               <string>lossless</string>
+              </property>
+              <property name="type" stdset="0">
+               <string>flac</string>
+              </property>
+              <attribute name="buttonGroup">
+               <string notr="true">download_buttonGroup</string>
+              </attribute>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_24">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>30</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_5">
+            <item>
+             <widget class="QLabel" name="title_lab_4">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>cookies：</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_13">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QPlainTextEdit" name="cookies_plainTextEdit">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>200</height>
+             </size>
+            </property>
+            <property name="input" stdset="0">
+             <string>0</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_10" stretch="0,0,1">
+            <item>
+             <widget class="QLabel" name="icon_title_lab_9">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>py包管理工具：miniconda</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="IdButton" name="packmanager_link_btn">
+              <property name="minimumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="link" stdset="0">
+               <string>https://www.anaconda.com/docs/getting-started/miniconda/main</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_6">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_20">
+            <item>
+             <widget class="QLabel" name="icon_title_lab_18">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>logo引用：shopify</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="IdButton" name="logo_link_btn">
+              <property name="minimumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="link" stdset="0">
+               <string>https://www.shopify.com/tools/logo-maker</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_21">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_6">
+            <item>
+             <widget class="QLabel" name="icon_title_lab_5">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>图标引用：streamline</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="IdButton" name="icon_link_btn">
+              <property name="minimumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="link" stdset="0">
+               <string>https://www.streamlinehq.com/</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_2">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_25">
+            <item>
+             <widget class="QLabel" name="icon_title_lab_19">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>图标引用2：简单设计</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="IdButton" name="icon_link_btn_2">
+              <property name="minimumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="link" stdset="0">
+               <string>https://jiandan.link/app/logo-design</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_26">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_12">
+            <item>
+             <widget class="QLabel" name="icon_title_lab_11">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>字体引用：站酷快乐体</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="IdButton" name="font_link_btn">
+              <property name="minimumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="link" stdset="0">
+               <string>https://www.zcool.com.cn/assets/ZNTY0MA==</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_10">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_7">
+            <item>
+             <widget class="QLabel" name="icon_title_lab_6">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>第三方模块：fake-useragent</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="IdButton" name="model_link_btn">
+              <property name="minimumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="link" stdset="0">
+               <string>https://pypi.org/project/fake-useragent/</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_3">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_13">
+            <item>
+             <widget class="QLabel" name="icon_title_lab_12">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>第三方模块：httpx</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="IdButton" name="model_link_btn_2">
+              <property name="minimumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="link" stdset="0">
+               <string>https://www.python-httpx.org/</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_11">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_14">
+            <item>
+             <widget class="QLabel" name="icon_title_lab_13">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>第三方模块：pyside6</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="IdButton" name="model_link_btn_3">
+              <property name="minimumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="link" stdset="0">
+               <string>https://doc.qt.io/qtforpython-6/</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_12">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_15">
+            <item>
+             <widget class="QLabel" name="icon_title_lab_14">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>第三方模块：nmupy</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="IdButton" name="model_link_btn_4">
+              <property name="minimumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="link" stdset="0">
+               <string>https://numpy.org/</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_14">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_16">
+            <item>
+             <widget class="QLabel" name="icon_title_lab_15">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>第三方模块：librosa</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="IdButton" name="model_link_btn_5">
+              <property name="minimumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="link" stdset="0">
+               <string>https://librosa.org/</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_15">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_17">
+            <item>
+             <widget class="QLabel" name="icon_title_lab_16">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>第三方模块：pydub</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="IdButton" name="model_link_btn_6">
+              <property name="minimumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="link" stdset="0">
+               <string>https://pypi.org/project/pydub/</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_16">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_8">
+            <item>
+             <widget class="QLabel" name="icon_title_lab_7">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>参考项目：musicbox</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="IdButton" name="project_link_btn">
+              <property name="minimumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="link" stdset="0">
+               <string>https://github.com/darknessomi/musicbox</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_4">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_18">
+            <item>
+             <widget class="QLabel" name="icon_title_lab_17">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>参考项目：netmusic-node</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="IdButton" name="project_link_btn_3">
+              <property name="minimumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="link" stdset="0">
+               <string>https://github.com/sqaiyan/netmusic-node</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_17">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_11" stretch="0,0,1">
+            <item>
+             <widget class="QLabel" name="icon_title_lab_10">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>参考项目：pyncm</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="IdButton" name="project_link_btn_2">
+              <property name="minimumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="link" stdset="0">
+               <string>https://github.com/mos9527/pyncm</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_7">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_9">
+            <item>
+             <widget class="QLabel" name="icon_title_lab_8">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>35</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>项目地址：Github</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+              <property name="title" stdset="0">
+               <string>-1</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="IdButton" name="github_link_btn">
+              <property name="minimumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="link" stdset="0">
+               <string>0</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_5">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_2">
+        <property name="spacing">
+         <number>26</number>
+        </property>
+        <property name="topMargin">
+         <number>15</number>
+        </property>
+        <property name="bottomMargin">
+         <number>15</number>
+        </property>
+        <item>
+         <spacer name="horizontalSpacer_8">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QPushButton" name="save_btn">
+          <property name="minimumSize">
+           <size>
+            <width>85</width>
+            <height>35</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>85</width>
+            <height>35</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>保存</string>
+          </property>
+          <property name="save" stdset="0">
+           <string>0</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="cancel_btn">
+          <property name="minimumSize">
+           <size>
+            <width>85</width>
+            <height>35</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>85</width>
+            <height>35</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>取消</string>
+          </property>
+          <property name="save" stdset="0">
+           <string>0</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer_9">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>MoveWidget</class>
+   <extends>QWidget</extends>
+   <header>ui.tools.base.movewidget</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>IdButton</class>
+   <extends>QPushButton</extends>
+   <header>ui.tools.base.idbutton</header>
+   <slots>
+    <signal>leftclick()</signal>
+   </slots>
+  </customwidget>
+ </customwidgets>
+ <resources>
+  <include location="../../../resource.qrc"/>
+ </resources>
+ <connections>
+  <connection>
+   <sender>close_btn</sender>
+   <signal>clicked()</signal>
+   <receiver>settings</receiver>
+   <slot>close()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>321</x>
+     <y>31</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>347</x>
+     <y>17</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>packmanager_link_btn</sender>
+   <signal>leftclick()</signal>
+   <receiver>settings</receiver>
+   <slot>open_browser()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>244</x>
+     <y>187</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>324</x>
+     <y>4</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>icon_link_btn</sender>
+   <signal>leftclick()</signal>
+   <receiver>settings</receiver>
+   <slot>open_browser()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>220</x>
+     <y>273</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>231</x>
+     <y>3</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>font_link_btn</sender>
+   <signal>leftclick()</signal>
+   <receiver>settings</receiver>
+   <slot>open_browser()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>211</x>
+     <y>359</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>205</x>
+     <y>3</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>model_link_btn</sender>
+   <signal>leftclick()</signal>
+   <receiver>settings</receiver>
+   <slot>open_browser()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>278</x>
+     <y>402</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>309</x>
+     <y>5</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>model_link_btn_2</sender>
+   <signal>leftclick()</signal>
+   <receiver>settings</receiver>
+   <slot>open_browser()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>200</x>
+     <y>445</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>187</x>
+     <y>4</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>model_link_btn_3</sender>
+   <signal>leftclick()</signal>
+   <receiver>settings</receiver>
+   <slot>open_browser()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>212</x>
+     <y>488</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>346</x>
+     <y>48</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>model_link_btn_4</sender>
+   <signal>leftclick()</signal>
+   <receiver>settings</receiver>
+   <slot>open_browser()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>199</x>
+     <y>531</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>344</x>
+     <y>78</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>model_link_btn_5</sender>
+   <signal>leftclick()</signal>
+   <receiver>settings</receiver>
+   <slot>open_browser()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>204</x>
+     <y>574</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>346</x>
+     <y>104</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>model_link_btn_6</sender>
+   <signal>leftclick()</signal>
+   <receiver>settings</receiver>
+   <slot>open_browser()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>197</x>
+     <y>617</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>347</x>
+     <y>137</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>project_link_btn</sender>
+   <signal>leftclick()</signal>
+   <receiver>settings</receiver>
+   <slot>open_browser()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>207</x>
+     <y>660</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>346</x>
+     <y>167</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>project_link_btn_3</sender>
+   <signal>leftclick()</signal>
+   <receiver>settings</receiver>
+   <slot>open_browser()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>253</x>
+     <y>703</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>346</x>
+     <y>197</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>project_link_btn_2</sender>
+   <signal>leftclick()</signal>
+   <receiver>settings</receiver>
+   <slot>open_browser()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>184</x>
+     <y>746</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>347</x>
+     <y>227</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>github_link_btn</sender>
+   <signal>leftclick()</signal>
+   <receiver>settings</receiver>
+   <slot>open_browser()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>191</x>
+     <y>789</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>347</x>
+     <y>259</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>cancel_btn</sender>
+   <signal>clicked()</signal>
+   <receiver>settings</receiver>
+   <slot>close()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>245</x>
+     <y>457</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>326</x>
+     <y>495</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>save_btn</sender>
+   <signal>clicked()</signal>
+   <receiver>settings</receiver>
+   <slot>save_settings()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>134</x>
+     <y>452</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>117</x>
+     <y>495</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>cache_path_btn</sender>
+   <signal>clicked()</signal>
+   <receiver>settings</receiver>
+   <slot>sellect_cache_path()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>143</x>
+     <y>-342</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>125</x>
+     <y>5</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>save_path_btn</sender>
+   <signal>clicked()</signal>
+   <receiver>settings</receiver>
+   <slot>sellect_save_path()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>143</x>
+     <y>-299</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>3</x>
+     <y>19</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>logo_link_btn</sender>
+   <signal>leftclick()</signal>
+   <receiver>settings</receiver>
+   <slot>open_browser()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>182</x>
+     <y>238</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>71</x>
+     <y>3</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>icon_link_btn_2</sender>
+   <signal>leftclick()</signal>
+   <receiver>settings</receiver>
+   <slot>open_browser()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>191</x>
+     <y>322</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>155</x>
+     <y>495</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+ <slots>
+  <slot>open_browser()</slot>
+  <slot>save_settings()</slot>
+  <slot>sellect_cache_path()</slot>
+  <slot>sellect_save_path()</slot>
+ </slots>
+ <buttongroups>
+  <buttongroup name="play_buttonGroup"/>
+  <buttongroup name="download_buttonGroup"/>
+ </buttongroups>
+</ui>

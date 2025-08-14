@@ -1,0 +1,6 @@
+fake-useragent~=2.2.0
+httpx~=0.28.1
+pyside6~=6.7.2
+numpy~=2.2.6
+librosa~=0.11.0
+pydub~=0.25.1

@@ -1,0 +1,54 @@
+<RCC>
+  <qresource prefix="page">
+    <file>ui/tools/resource/icon/page/CPlayer_1.png</file>
+    <file>ui/tools/resource/icon/page/CPlayer_2.png</file>
+    <file>ui/tools/resource/icon/page/playlist.png</file>
+    <file>ui/tools/resource/icon/page/popup_page.png</file>
+    <file>ui/tools/resource/icon/page/settings.png</file>
+    <file>ui/tools/resource/icon/page/subpage_1.png</file>
+    <file>ui/tools/resource/icon/page/subpage_2.png</file>
+    <file>ui/tools/resource/icon/page/user.png</file>
+  </qresource>
+  <qresource prefix="settings">
+    <file>ui/tools/resource/icon/settings/branch.png</file>
+    <file>ui/tools/resource/icon/settings/check.png</file>
+    <file>ui/tools/resource/icon/settings/chrome.png</file>
+    <file>ui/tools/resource/icon/settings/code.png</file>
+    <file>ui/tools/resource/icon/settings/github.png</file>
+    <file>ui/tools/resource/icon/settings/link.png</file>
+    <file>ui/tools/resource/icon/settings/link_2.png</file>
+    <file>ui/tools/resource/icon/settings/music_folder.png</file>
+  </qresource>
+  <qresource prefix="music">
+    <file>ui/tools/resource/icon/music/cloud_vip.png</file>
+    <file>ui/tools/resource/icon/music/search.png</file>
+    <file>ui/tools/resource/icon/music/search_2.png</file>
+    <file>ui/tools/resource/icon/music/share.png</file>
+  </qresource>
+  <qresource prefix="title">
+    <file>ui/tools/resource/icon/title/close.png</file>
+    <file>ui/tools/resource/icon/title/min.png</file>
+    <file>ui/tools/resource/icon/title/settings.png</file>
+    <file>ui/tools/resource/icon/title/user.png</file>
+    <file>ui/tools/resource/icon/title/wifi.png</file>
+    <file>ui/tools/resource/icon/title/wifi_no.png</file>
+  </qresource>
+  <qresource prefix="play">
+    <file>ui/tools/resource/icon/play/download.png</file>
+    <file>ui/tools/resource/icon/play/Download_2.png</file>
+    <file>ui/tools/resource/icon/play/minipage.png</file>
+    <file>ui/tools/resource/icon/play/next.png</file>
+    <file>ui/tools/resource/icon/play/pause.png</file>
+    <file>ui/tools/resource/icon/play/play.png</file>
+    <file>ui/tools/resource/icon/play/previous.png</file>
+    <file>ui/tools/resource/icon/play/repeat_1.png</file>
+    <file>ui/tools/resource/icon/play/repeat_11.png</file>
+    <file>ui/tools/resource/icon/play/repeat_order.png</file>
+    <file>ui/tools/resource/icon/play/repeat_random.png</file>
+    <file>ui/tools/resource/icon/play/stop.png</file>
+    <file>ui/tools/resource/icon/play/volume00.png</file>
+    <file>ui/tools/resource/icon/play/volume0.png</file>
+    <file>ui/tools/resource/icon/play/volume1.png</file>
+    <file>ui/tools/resource/icon/play/volume2.png</file>
+  </qresource>
+</RCC>
