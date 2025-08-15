@@ -36,8 +36,8 @@ class MainPage(QWidget, Ui_main):
         icon = QIcon(path)
         self.setWindowIcon(icon)
 
-        self.init_var()
         self.show()
+        self.init_var()
 
         return
 
